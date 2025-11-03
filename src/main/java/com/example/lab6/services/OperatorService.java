@@ -24,23 +24,19 @@ public class OperatorService {
         return operatorRepository.save(operator);
     }
 
-    public ApplicationRequest assignOperator(Long id, Long requestId) {
-        Operator operator = operatorRepository.findById(id).orElse(null);
-        if (Objects.isNull(operator)) {
+    public ApplicationRequest assignOperator(Long operatorId, Long requestId) {
+        Operator operator = operatorRepository.findById(operatorId).orElse(null);
+        if (operator == null) {
             return null;
         }
 
         ApplicationRequest request = applicationRequestRepository.findById(requestId).orElse(null);
-        if (Objects.isNull(request)) {
+        if (request == null) {
             return null;
         }
-
-        if (!request.getOperators().contains(operator)) {
-            request.getOperators().add(operator);
-            operator.getRequests().add(request);
-        }
-
+        request.setOperator(operator);
         applicationRequestRepository.save(request);
         return request;
     }
+
 }

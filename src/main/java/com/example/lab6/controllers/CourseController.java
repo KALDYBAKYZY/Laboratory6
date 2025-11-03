@@ -26,13 +26,11 @@ public class CourseController {
             return ResponseEntity.ok(courses);
         }
     }
-
     @PostMapping
     public ResponseEntity<?> addCourse(@RequestBody Course course){
         Course newCourse = courseService.addCourse(course);
         return new ResponseEntity<>(newCourse, HttpStatus.CREATED);
     }
-
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<?> deleteRequest(@PathVariable Long id){
         boolean isDeleted = courseService.deleteCourse(id);
