@@ -47,14 +47,14 @@ public class ApplicationRequestController {
             return ResponseEntity.ok(req);
         }
     }
+
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<?> deleteRequest(@PathVariable Long id){
+        boolean isDeleted = applicationRequestService.deleteRequest(id);
+        if(isDeleted){
+            return new ResponseEntity<>(HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 }
-//    @DeleteMapping(value = "/{id}")
-//    public ResponseEntity<?> deleteRequest(@PathVariable Long id){
-//        boolean isDeleted = applicationRequestService.deleteRequest(id);
-//        if(isDeleted){
-//            return new ResponseEntity<>(HttpStatus.OK);
-//        }else{
-//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-//        }
-//    }
-//}
